@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>運用の仕事リポジトリ</title>
+<style>
+  :root {
+    --bg: #eef0f6;
+    --paper: #ffffff;
+    --ink: #1c2133;
+    --muted: #5c6478;
+    --line: #d9deea;
+    --accent: #2f3d9a;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); overflow: hidden; }
+  body {
+    font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+    display: grid;
+    place-items: center;
+  }
+  .stage {
+    width: 1280px;
+    height: 720px;
+    background: var(--paper);
+    position: relative;
+    overflow: hidden;
+    transform-origin: center center;
+  }
+  section {
+    display: none;
+    height: 100%;
+    padding: 72px 80px 88px;
+    flex-direction: column;
+  }
+  section.active { display: flex; }
+  .kicker {
+    margin: 0 0 28px;
+    color: var(--accent);
+    font-size: 18px;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+  }
+  h1 {
+    margin: 0;
+    font-size: 60px;
+    line-height: 1.25;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  h2 {
+    margin: 0 0 36px;
+    font-size: 40px;
+    line-height: 1.3;
+    font-weight: 700;
+  }
+  .lead {
+    margin-top: auto;
+    font-size: 28px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  ol, ul { margin: 0; padding: 0; list-style: none; }
+  li {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 28px;
+    padding: 22px 0;
+    border-top: 1px solid var(--line);
+    font-size: 30px;
+    line-height: 1.45;
+  }
+  li strong { font-weight: 700; }
+  li span { color: var(--muted); }
+  .foot {
+    margin-top: auto;
+    font-size: 24px;
+    color: var(--ink);
+  }
+  .pager {
+    position: absolute;
+    right: 36px;
+    bottom: 28px;
+    color: var(--muted);
+    font-size: 16px;
+    letter-spacing: 0.08em;
+  }
+  @media print {
+    body { display: block; background: white; }
+    .stage { width: auto; height: auto; }
+    section { display: flex !important; break-after: page; height: 720px; }
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <section class="active">
+    <p class="kicker">仕事のリポジトリ</p>
+    <h1>いま効いていることだけを、<br>入口に置く。</h1>
+    <p class="lead">運用の手作業を、1つのリポジトリにまとめた。</p>
+  </section>
+
+  <section>
+    <h2>何をどう置くか</h2>
+    <ol>
+      <li><strong>docs/now.md</strong><span>いまの決定。正本はここだけ</span></li>
+      <li><strong>decisions/</strong><span>なぜそう決めたか。本文は写さない</span></li>
+      <li><strong>work/</strong><span>仕事ごとの手順と表</span></li>
+    </ol>
+    <p class="foot">README は地図。ルールの本文は書かない。</p>
+  </section>
+
+  <section>
+    <h2>AIにどう読ませるか</h2>
+    <ol>
+      <li><strong>最初に読む</strong><span>README と docs/now.md</span></li>
+      <li><strong>あとで開く</strong><span>理由、未決、その仕事の手順</span></li>
+      <li><strong>いまの仕事</strong><span>検索に出ない品目は、表だけを開く</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>どう最新に保つか</h2>
+    <ol>
+      <li><strong>書き換え</strong><span>訂正の段落は足さない</span></li>
+      <li><strong>日付は1行</strong><span>now.md の先頭だけ</span></li>
+      <li><strong>正本は1か所</strong><span>同じ文を2か所に置かない</span></li>
+    </ol>
+    <p class="foot">古い文が残ると、次に読む人が古い方を拾う。</p>
+  </section>
+  <div class="pager">1 / 4</div>
+</div>
+<script>
+  const slides = [...document.querySelectorAll("section")];
+  const pager = document.querySelector(".pager");
+  let i = 0;
+  function show(n) {
+    i = (n + slides.length) % slides.length;
+    slides.forEach((s, idx) => s.classList.toggle("active", idx === i));
+    pager.textContent = (i + 1) + " / " + slides.length;
+  }
+  document.addEventListener("keydown", (e) => {
+    if (["ArrowRight", "PageDown", " "].includes(e.key)) show(i + 1);
+    if (["ArrowLeft", "PageUp", "Backspace"].includes(e.key)) show(i - 1);
+  });
+  document.querySelector(".stage").addEventListener("click", (e) => {
+    show(e.clientX < window.innerWidth / 2 ? i - 1 : i + 1);
+  });
+  function fit() {
+    const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    document.querySelector(".stage").style.transform = "scale(" + scale + ")";
+  }
+  window.addEventListener("resize", fit);
+  fit();
+</script>
+</body>
+</html>
