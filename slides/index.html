@@ -65,7 +65,8 @@
     justify-content: center;
     gap: 28px;
   }
-  .step { width: 180px; text-align: center; }
+  .step { width: 220px; text-align: center; }
+  .step p, .step small { white-space: nowrap; }
   .bubble {
     width: 128px;
     height: 128px;
@@ -77,7 +78,9 @@
     place-items: center;
   }
   .bubble svg { width: 52px; height: 52px; }
-  .step p { margin: 0; font-size: 28px; font-weight: 800; }
+  .step p { margin: 0; font-size: 26px; font-weight: 800; }
+  .step small { display: block; margin-top: 8px; color: #5e6570; font-size: 16px; font-weight: 500; line-height: 1.45; }
+  .lead { margin: 16px 0 0; font-size: 22px; line-height: 1.5; font-weight: 500; color: #3d4450; }
   .arrow {
     margin-top: 46px;
     color: var(--blue);
@@ -87,11 +90,13 @@
   .pill {
     align-self: center;
     margin-top: 8px;
+    max-width: 1040px;
     border: 1.5px dashed #b9c8f5;
-    border-radius: 999px;
+    border-radius: 24px;
     color: var(--blue);
-    font-size: 22px;
+    font-size: 20px;
     font-weight: 700;
+    line-height: 1.5;
     padding: 12px 28px;
     display: flex;
     align-items: center;
@@ -99,7 +104,7 @@
   }
   .pill svg { width: 22px; height: 22px; }
   .card {
-    margin-top: 36px;
+    margin-top: 22px;
     background: var(--panel);
     border-radius: 28px;
     padding: 28px 40px 32px;
@@ -108,14 +113,14 @@
   .row {
     display: grid;
     grid-template-columns: 36px 250px 1fr;
-    align-items: center;
-    min-height: 36px;
-    font-size: 22px;
+    align-items: start;
+    min-height: 32px;
+    font-size: 20px;
   }
   .row.child { grid-template-columns: 64px 192px 1fr; }
   .row.deep { grid-template-columns: 92px 164px 1fr; }
   .name { display: flex; align-items: center; gap: 10px; font-weight: 700; }
-  .desc { color: #5e6570; font-weight: 500; }
+  .desc { color: #5e6570; font-weight: 500; line-height: 1.4; padding-top: 1px; }
   .ic { width: 22px; height: 22px; color: var(--blue); flex: none; }
   .split {
     margin-top: 28px;
@@ -235,7 +240,8 @@
     background: var(--blue);
     z-index: 1;
   }
-  .call { padding-top: 118px; }
+  .call { padding-top: 96px; }
+  .cap { margin: 12px 4px 0; color: #5e6570; font-size: 16px; line-height: 1.5; font-weight: 500; }
   .pager {
     position: absolute;
     right: 28px;
@@ -257,7 +263,8 @@
 
   <section class="active">
     <p class="kicker">何のリポジトリか</p>
-    <h1>検索に出ない品番を、音声で返す</h1>
+    <h1>検索に出ない品番を、カタログを引かずに答える</h1>
+    <p class="lead">問い合わせは音声入力で文字起こし、回答は画面上。</p>
     <div class="flow">
       <div class="step">
         <div class="bubble">
@@ -267,17 +274,19 @@
             <path d="M24 34v6M16 40h16"/>
           </svg>
         </div>
-        <p>音声で聞く</p>
+        <p>音声入力</p>
+        <small>文字に起こす</small>
       </div>
       <div class="arrow">→</div>
       <div class="step">
         <div class="bubble">
-          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4">
-            <rect x="7" y="10" width="34" height="28" rx="3"/>
-            <path d="M7 19h34M7 28h34M22 19v19"/>
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round">
+            <path d="M6 16h12l4 4h20v18H6z"/>
+            <path d="M6 20h36"/>
           </svg>
         </div>
-        <p>表を引く</p>
+        <p>フォルダを検索</p>
+        <small>カタログの入ったフォルダ</small>
       </div>
       <div class="arrow">→</div>
       <div class="step">
@@ -286,7 +295,8 @@
             <path d="M10 12h26a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H20l-8 7v-7h-2a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4z"/>
           </svg>
         </div>
-        <p>品番を返す</p>
+        <p>画面に出す</p>
+        <small>品目と品番</small>
       </div>
     </div>
     <div class="pill">
@@ -294,13 +304,14 @@
         <path d="M20 12a8 8 0 1 1-2.3-5.7"/>
         <path d="M20 5v5h-5"/>
       </svg>
-      紙は、表を作るときと改定のときだけ開く
+      AIが、カタログの入ったフォルダから検索する
     </div>
   </section>
 
   <section>
     <p class="kicker">どういう構成にしたか</p>
-    <h1>引き方の本文と、品番の表を分けて置く</h1>
+    <h1>引き方の文章と、品番の表は別の場所</h1>
+    <p class="lead">左がファイルの名前、右が役割。品番そのものは GitHub に置かない。</p>
     <div class="card">
       <div class="tree">
         <div class="row">
@@ -311,37 +322,37 @@
         <div class="row child">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>
           <b>README.md</b>
-          <span class="desc">地図。本文は書かない</span>
+          <span class="desc">人向けの地図。どこに何があるかだけ。引き方は書かない</span>
         </div>
         <div class="row child">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>
           <b>AGENTS.md</b>
-          <span class="desc">AIが最初に読む範囲</span>
+          <span class="desc">AIへの読み順。頼むたびに送る。本文は写さず、now.md と表を読め</span>
         </div>
         <div class="row child">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h6l2 2h10v10H3z"/></svg>
           <b>docs</b>
-          <span class="desc">引き方と、未決</span>
+          <span class="desc">文章のフォルダ。いまの決まりと、未決を分ける</span>
         </div>
         <div class="row deep">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>
           <b>now.md</b>
-          <span class="desc">品番の引き方。本文はここだけ</span>
+          <span class="desc">いまの引き方。乗用車はエアコン1つ、トラックは2つ。直すのはここだけ</span>
         </div>
         <div class="row deep">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>
           <b>open.md</b>
-          <span class="desc">まだ決まっていないこと</span>
+          <span class="desc">未決だけ。決まったら消し、now.md に移す</span>
         </div>
         <div class="row child">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h6l2 2h10v10H3z"/></svg>
           <b>decisions</b>
-          <span class="desc">なぜそう決めたか。本文は写さない</span>
+          <span class="desc">なぜそうしたか。引き方の文は写さず、now.md にある</span>
         </div>
         <div class="row child">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h6l2 2h10v10H3z"/></svg>
           <b>共有フォルダ</b>
-          <span class="desc">表は1つ。リポジトリの外</span>
+          <span class="desc">品番の表が1つ。このリポジトリの外</span>
         </div>
       </div>
     </div>
@@ -349,8 +360,9 @@
 
   <section>
     <p class="kicker">こだわったところ</p>
-    <h1>AGENTS.mdには、最初に読むものだけを書く</h1>
+    <h1>毎回送るファイルには、引き方を書かない</h1>
     <div class="split annotated">
+      <div>
       <div class="editor">
         <header>AGENTS.md</header>
         <div class="code">
@@ -366,15 +378,17 @@
           <div class="ln"><span>10</span><span>ルールの文面は、ここへ写さない。</span></div>
         </div>
       </div>
+      <p class="cap">青枠は、品番を返すときに開く場所。乗用車はエアコン1つ、などの文章は、この枠には無い。</p>
+      </div>
       <div class="call">
         <h2>こだわり</h2>
-        <p class="point">ルールの中身は書かず、<br>リンクだけ置く</p>
+        <p class="point">青枠は開く場所だけ。<br>引き方の文章は now.md</p>
         <div class="why">
           <b>なぜ?</b>
           <ul>
-            <li>品番を返すたび、AIに送られる</li>
-            <li>本文を写すと、直したあと古い方が残る</li>
-            <li>長いほど読み漏れる</li>
+            <li>品番を頼むたびに、左のファイルが AI へ送られる</li>
+            <li>「乗用車は1つ」も書くと、2か所になる</li>
+            <li>now.md だけ直しても、古い文が送られる</li>
           </ul>
         </div>
       </div>
